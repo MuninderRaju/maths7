@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TET Maths Pedagogy - Part 7 (Bilingual)</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Arial, sans-serif; background: #e1f5fe; padding: 20px; line-height: 1.6; }
+        .container { max-width: 900px; margin: 0 auto; background: white; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); overflow: hidden; }
+        .header { background: linear-gradient(135deg, #01579b, #0288d1); color: white; padding: 25px; text-align: center; }
+        .timer-bar { background: #b3e5fc; padding: 15px; display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #81d4fa; position: sticky; top: 0; z-index: 100; }
+        .quiz-body { padding: 25px; }
+        .question-card { margin-bottom: 30px; padding: 20px; border: 1px solid #eee; border-radius: 10px; background: #fff; border-left: 5px solid #01579b; }
+        .question-text { font-size: 1.1rem; font-weight: 600; margin-bottom: 15px; color: #333; }
+        .option-item { margin-bottom: 10px; }
+        .option-item label { display: block; padding: 12px; border: 1px solid #ddd; border-radius: 8px; cursor: pointer; transition: 0.3s; }
+        .option-item label:hover { background: #e1f5fe; border-color: #01579b; }
+        #submit-btn { width: 100%; padding: 15px; background: #01579b; color: white; border: none; border-radius: 8px; font-size: 1.2rem; cursor: pointer; font-weight: bold; }
+        #result-section { display: none; padding: 30px; text-align: center; }
+        .score-circle { width: 150px; height: 150px; border-radius: 50%; background: #01579b; color: white; display: flex; align-items: center; justify-content: center; font-size: 2.2rem; margin: 20px auto; font-weight: bold; }
+        .review-card { padding: 20px; margin-bottom: 20px; border-radius: 10px; text-align: left; border: 1px solid #ddd; }
+        .correct-card { border-left: 5px solid #28a745; background: #f4fff6; }
+        .wrong-card { border-left: 5px solid #dc3545; background: #fff5f5; }
+        .footer { background: #333; color: white; padding: 20px; text-align: center; font-size: 0.9rem; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h1>TET Maths Pedagogy: Part 7</h1>
+        <p>గణిత బోధనా పద్ధతులు | Nature and Methods of Teaching Mathematics</p>
+    </div>
+
+    <div class="timer-bar">
+        <div id="timer" style="font-weight: bold; color: #01579b; font-size: 1.2rem;">Time Left: 30:00</div>
+        <div id="q-counter">ప్రశ్నలు/Questions: 30</div>
+    </div>
+
+    <div class="quiz-body" id="quiz-area">
+        <form id="quizForm">
+            <div id="questions-container"></div>
+            <button type="button" id="submit-btn" onclick="submitQuiz()">Submit Results / ఫలితాలు</button>
+        </form>
+    </div>
+
+    <div id="result-section">
+        <h2 style="color: #01579b;">Maths Pedagogy Test Completed!</h2>
+        <div class="score-circle" id="score-val">0%</div>
+        <p id="marks-summary" style="margin-bottom: 20px; font-size: 1.2rem;"></p>
+        <div id="review-container"></div>
+        <button onclick="location.reload()" style="padding: 10px 20px; cursor:pointer; background:#333; color:white; border:none; border-radius:5px;">Restart Quiz</button>
+    </div>
+
+    <div class="footer">
+        <p><strong>Prepared by: A Muninder Raju</strong></p>
+        <p>GHM CHINCHOLI B, District Nirmal</p>
+    </div>
+</div>
+
+<script>
+    const questions = [
+        { q: "గణిత శాస్త్రం అనేది ఏ రకమైన విజ్ఞానం? | Mathematics is which kind of knowledge?", options: ["అమూర్తమైనది | Abstract", "మూర్తమైనది | Concrete", "ఊహాజనితం", "నిర్జీవం"], correct: 0 },
+        { q: "'గణితం అంటే పరిమాణ శాస్త్రం' అని నిర్వచించిన వారు? | Who defined Mathematics as the 'Science of Quantity'?", options: ["అరిస్టాటిల్", "అగస్టే కామ్టే", "లాక్", "బెకన్"], correct: 0 },
+        { q: "ప్రస్తుత గణిత సిలబస్ లో ఎన్ని విద్యా ప్రమాణాలు ఉన్నాయి? | How many Academic Standards are there in current Mathematics syllabus?", options: ["4", "5", "6", "7"], correct: 1 },
+        { q: "ఒక విద్యార్థి చతురస్రం మరియు దీర్ఘచతురస్రం మధ్య తేడాలను వివరిస్తున్నాడు. ఇది ఏ విద్యా ప్రమాణం? | A student explains differences between square and rectangle. Which standard is this?", options: ["విషయ అవగాహన", "కారణాలు చెప్పడం - నిరూపణ చేయడం | Reasoning and Proof", "సమస్య సాధన", "దృశ్యీకరణ"], correct: 1 },
+        { q: "ఉదాహరణల నుండి సూత్రాలను రాబట్టే పద్ధతిని ఏమంటారు? | What is the method of deriving formulas from examples?", options: ["ఆగమన పద్ధతి | Inductive Method", "నిగమన పద్ధతి | Deductive Method", "విశ్లేషణ పద్ధతి", "సంశ్లేషణ పద్ధతి"], correct: 0 },
+        { q: "సూత్రం నుండి ఉదాహరణలను సాధించే పద్ధతి? | Method of solving examples using a formula?", options: ["ఆగమన పద్ధతి", "నిగమన పద్ధతి | Deductive Method", "ప్రాజెక్ట్ పద్ధతి", "క్రీడా పద్ధతి"], correct: 1 },
+        { q: "గణితంలో 'హ్యూరిస్టిక్' (Heuristic) పద్ధతిని ప్రవేశపెట్టిన వారు? | Who introduced the Heuristic method in Mathematics?", options: ["ఆర్మ్‌స్ట్రాంగ్", "కిల్‌పాట్రిక్", "హెర్బర్ట్", "స్కిన్నర్"], correct: 0 },
+        { q: "గణిత బోధనలో 'అబాకస్' (Abacus) ప్రధానంగా దేనికి ఉపయోగిస్తారు? | What is an Abacus primarily used for in math teaching?", options: ["రేఖాగణితం", "స్థాన విలువలు మరియు సంఖ్యలు | Place values and Numbers", "గ్రాఫ్‌లు", "వైశాల్యాలు"], correct: 1 },
+        { q: "'ప్రాజెక్ట్ పద్ధతి' ఏ తత్వశాస్త్రంపై ఆధారపడింది? | Project method is based on which philosophy?", options: ["ఆదర్శవాదం", "ప్రకృతివాదం", "వ్యవహారిక సత్తావాదం | Pragmatism", "ఏదీ కాదు"], correct: 2 },
+        { q: "తెలిసిన విషయం నుండి తెలియని విషయానికి వెళ్లే బోధనా సూత్రం? | Teaching principle that goes from 'Known to Unknown'?", options: ["విశ్లేషణ పద్ధతి | Analytic Method", "సంశ్లేషణ పద్ధతి", "ఆగమన పద్ధతి", "నిగమన పద్ధతి"], correct: 1 },
+        { q: "క్లిష్టమైన సమస్యను భాగాలుగా విడగొట్టి పరిష్కరించే పద్ధతి? | Method of breaking a complex problem into parts to solve it?", options: ["విశ్లేషణ పద్ధతి | Analytic Method", "సంశ్లేషణ పద్ధతి", "ప్రాజెక్ట్ పద్ధతి", "ప్రయోగ పద్ధతి"], correct: 0 },
+        { q: "బ్లూమ్స్ వర్గీకరణలో 'జ్ఞానాత్మక రంగం' లోని అత్యున్నత స్థాయి? | Highest level in the Cognitive domain of Bloom's Taxonomy?", options: ["జ్ఞానం", "అవగాహన", "అన్వయం", "మౌల్యాంకనం | Evaluation"], correct: 3 },
+        { q: "గణితం పట్ల భయాన్ని పోగొట్టడానికి ఉపాధ్యాయుడు పాటించాల్సిన పద్ధతి? | Best way to remove math phobia in children?", options: ["కఠినమైన శిక్షలు", "క్రీడా పద్ధతి | Play-way method", "ఎక్కువ హోంవర్క్", "మౌనం"], correct: 1 },
+        { q: "గణిత పాఠ్యపుస్తకం ఎలా ఉండాలి? | How should a Mathematics textbook be?", options: ["టీచర్ కేంద్రీకృతంగా", "శిశు కేంద్రీకృతంగా | Child-centered", "విషయ కేంద్రీకృతంగా", "పరీక్ష కేంద్రీకృతంగా"], correct: 1 },
+        { q: "నిర్మాణాత్మక మూల్యాంకనం (FA) లో 'ప్రకల్పన పనుల'కు ఎన్ని మార్కులు? | Marks for 'Projects' in Formative Assessment?", options: ["5", "10", "15", "20"], correct: 1 },
+        { q: "విద్యార్థి జ్యామితీయ ఆకారాల పటాలను గీస్తున్నాడు. ఇది ఏ విద్యా ప్రమాణం? | A student draws diagrams of geometric shapes. Which standard?", options: ["సమస్య సాధన", "కమ్యూనికేషన్", "దృశ్యీకరణ - ప్రాతినిధ్యం | Visualization and Representation", "సందర్భానుసారం అన్వయించడం"], correct: 2 },
+        { q: "గణితాన్ని 'అన్ని శాస్త్రాలకు మూల ద్వారం మరియు తాళం' అన్నది ఎవరు? | Who called Math the 'Gate and Key of all sciences'?", options: ["రోజర్ బెకన్", "కాంట్", "డ్యూయీ", "బట్లర్"], correct: 0 },
+        { q: "బోధనోపకరణాలు (TLM) ఎందుకు వాడాలి? | Why use TLM in math?", options: ["తరగతి అందంగా ఉండటానికి", "భావనలను స్పష్టంగా అర్థం చేసుకోవడానికి | Clear understanding of concepts", "టీచర్ కి పని తగ్గడానికి", "సమయం గడపడానికి"], correct: 1 },
+        { q: "'జియో బోర్డ్' (Geo-board) దేని బోధనకు ఉపయోగిస్తారు? | What is a Geo-board used to teach?", options: ["సంఖ్యలు", "జ్యామితీయ ఆకారాలు | Geometric shapes", "వడ్డీ లెక్కలు", "దశాంశాలు"], correct: 1 },
+        { q: "గణితంలో 'రోగనిర్ధారణ పరీక్ష' (Diagnostic Test) ఎందుకు చేస్తారు? | Why conduct a Diagnostic Test in math?", options: ["ర్యాంకులు ఇవ్వడానికి", "అభ్యసన లోపాలను గుర్తించడానికి | To identify learning gaps", "పాస్ చేయడానికి", "బహుమతులు ఇవ్వడానికి"], correct: 1 },
+        { q: "నిరంతర సమగ్ర మూల్యాంకనం (CCE) లో 'సమగ్ర' అంటే ఏమిటి? | What does 'Comprehensive' mean in CCE?", options: ["కేవలం చదువు", "జ్ఞానాత్మక మరియు జ్ఞానేతర రంగాలు | Scholastic and Co-scholastic domains", "కేవలం క్రీడలు", "కేవలం ప్రవర్తన"], correct: 1 },
+        { q: "మొదటి విద్యా ప్రమాణం ఏది? | Which is the first Academic Standard in Mathematics?", options: ["కారణాలు చెప్పడం", "సమస్య సాధన | Problem Solving", "అన్వయం", "దృశ్యీకరణ"], correct: 1 },
+        { q: "పిల్లల్లో గణితం పట్ల ఆసక్తి పెంచడానికి ఏది ఉత్తమం? | Best way to increase interest in math?", options: ["గణిత క్లబ్స్ మరియు క్విజ్ | Math Clubs and Quizzes", "ఎక్కువ సూత్రాలు గుర్తు చేయించడం", "ర్యాంకుల కోసం పోటీ", "కఠిన పరీక్షలు"], correct: 0 },
+        { q: "క్రింది వాటిలో 'త్రిమితీయ' (3D) బోధనోపకరణం ఏది? | Which is a 3D teaching material?", options: ["చార్ట్", "గ్లోబ్/నమూనా | Model", "బ్లాక్ బోర్డ్", "మ్యాప్"], correct: 1 },
+        { q: "'గణిత మేధావి' శ్రీనివాస రామానుజన్ పుట్టిన రోజును ఏమని జరుపుకుంటాం? | What do we celebrate on Ramanujan's birthday?", options: ["సైన్స్ డే", "జాతీయ గణిత దినోత్సవం | National Mathematics Day", "టీచర్స్ డే", "చిల్డ్రన్స్ డే"], correct: 1 },
+        { q: "బోధనా లక్ష్యాలను 'ప్రవర్తనా రూపాల'లో రాసిన వారు? | Who wrote instructional objectives in behavioral terms?", options: ["మెగర్ (Mager)", "బ్లూమ్", "గాగ్నే", "సింప్సన్"], correct: 0 },
+        { q: "గణితంలో 'సూక్ష్మీకరించడం' ఏ విద్యా ప్రమాణానికి చెందుతుంది? | 'Simplifying' comes under which academic standard?", options: ["సమస్య సాధన | Problem Solving", "కారణాలు చెప్పడం", "దృశ్యీకరణ", "కమ్యూనికేషన్"], correct: 0 },
+        { q: "విద్యార్థి గణిత సమస్యను పరిష్కరించడానికి తన సొంత వ్యూహాన్ని రూపొందించుకోవడం? | Student creating their own strategy to solve a math problem?", options: ["జ్ఞానం", "సృజనాత్మకత | Creativity", "బట్టీ పట్టడం", "అనుకకరణ"], correct: 1 },
+        { q: "పాఠ్యాంశ బోధనకు ముందు తయారు చేసుకునే ప్రణాళిక? | Plan prepared before teaching a lesson?", options: ["వార్షిక ప్రణాళిక", "పీరియడ్ ప్రణాళిక | Lesson/Period Plan", "విద్యా ప్రమాణం", "సిలబస్"], correct: 1 },
+        { q: "గణిత పేటిక (Maths Kit) లో ఉండే వస్తువులకు ఉదాహరణ? | Example of items in a Maths Kit?", options: ["పూసల చట్రం", "నేపియర్ పట్టీలు", "డామినోలు", "పైవన్నీ | All the above"], correct: 3 }
+    ];
+
+    function renderQuestions() {
+        const container = document.getElementById('questions-container');
+        questions.forEach((q, index) => {
+            let optionsHtml = q.options.map((opt, i) => `
+                <div class="option-item">
+                    <label><input type="radio" name="q${index}" value="${i}"> ${opt}</label>
+                </div>
+            `).join('');
+            container.innerHTML += `<div class="question-card"><div class="question-text">${index + 1}. ${q.q}</div>${optionsHtml}</div>`;
+        });
+    }
+
+    function submitQuiz() {
+        let score = 0;
+        let reviewHtml = "";
+        questions.forEach((q, index) => {
+            const selected = document.querySelector(`input[name="q${index}"]:checked`);
+            const userAns = selected ? parseInt(selected.value) : -1;
+            const isCorrect = userAns === q.correct;
+            if (isCorrect) score++;
+            reviewHtml += `<div class="review-card ${isCorrect ? 'correct-card' : 'wrong-card'}">
+                <p><strong>Q ${index + 1}:</strong> ${q.q}</p>
+                <p>Your Answer: ${userAns === -1 ? 'Not Answered' : q.options[userAns]}</p>
+                ${!isCorrect ? `<p style="color:green; font-weight:bold;">Correct Answer: ${q.options[q.correct]}</p>` : ''}
+            </div>`;
+        });
+        document.getElementById('quiz-area').style.display = 'none';
+        document.getElementById('result-section').style.display = 'block';
+        document.getElementById('score-val').innerText = `${((score/30)*100).toFixed(1)}%`;
+        document.getElementById('marks-summary').innerText = `You scored ${score} out of 30`;
+        document.getElementById('review-container').innerHTML = reviewHtml;
+        window.scrollTo(0,0);
+    }
+
+    window.onload = renderQuestions;
+</script>
+</body>
+</html>
